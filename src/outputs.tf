@@ -14,6 +14,11 @@ output "master_hostname" {
   description = "Postgres master hostname"
 }
 
+output "master_user_secret_arn" {
+  value       = try(module.aurora_postgres_cluster.admin_user_secret[0].secret_arn, null)
+  description = "ARN of the Secrets Manager secret that holds the RDS-managed master user password, when `manage_admin_user_password` is `true`"
+}
+
 output "replicas_hostname" {
   value       = module.aurora_postgres_cluster.replicas_host
   description = "Postgres replicas hostname"

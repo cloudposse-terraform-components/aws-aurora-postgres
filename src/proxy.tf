@@ -11,7 +11,7 @@ locals {
 
   # Get the secret ARN for authentication - either from managed password or user-provided
   # When manage_admin_user_password is true, the cluster creates a secret in Secrets Manager
-  proxy_secret_arn = var.manage_admin_user_password ? module.aurora_postgres_cluster.master_user_secret[0].secret_arn : var.proxy_secret_arn
+  proxy_secret_arn = var.manage_admin_user_password ? module.aurora_postgres_cluster.admin_user_secret[0].secret_arn : var.proxy_secret_arn
 
   # Build auth configuration
   proxy_auth = var.proxy_auth != null ? var.proxy_auth : (
